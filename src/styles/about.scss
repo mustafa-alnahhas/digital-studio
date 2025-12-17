@@ -1,0 +1,49 @@
+/* About */
+.about-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 360px; 
+  gap: 3rem; 
+  align-items: center;
+}
+
+@media (max-width: 900px) { 
+  .about-grid { 
+    grid-template-columns: 1fr; 
+  } 
+}
+
+.capabilities { 
+  display: flex; 
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cap { 
+  background: var(--card); 
+  padding: 1.5rem; 
+  border-radius: 10px; 
+  text-align: center; 
+  width: 100%;
+  border: 1px solid var(--border-light);
+}
+
+.counter-number { 
+  font-weight: 700; 
+  font-size: 2rem; 
+  color: var(--accent); 
+  margin-bottom: 0.5rem;
+}
+
+.cap .label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sub { 
+  color: var(--muted); 
+  margin-bottom: 2rem; 
+  font-size: 1.1rem;
+  line-height: 1.6;
+  
+}
+

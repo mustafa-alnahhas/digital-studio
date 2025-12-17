@@ -1,0 +1,11 @@
+/* Smooth scrolling offset for fixed header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Additional smooth scrolling declaration (kept for compatibility) */
+html {
+  scroll-behavior: smooth;
+}
+

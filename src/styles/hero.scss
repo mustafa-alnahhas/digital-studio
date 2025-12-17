@@ -1,0 +1,66 @@
+.hero {
+  padding: 4rem 0 5rem;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* LCP OPTIMIZATION: Placeholder */
+.hero-canvas {
+  width: 100%;
+  height: 420px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  /* This creates a "glow" where the sphere will be */
+  background: radial-gradient(circle at center, #002233 0%, var(--bg-secondary) 70%);
+  box-shadow: 0 10px 40px var(--shadow);
+  transition: background 0.5s ease;
+}
+
+/* Hide the background once Three.js is ready */
+.hero-canvas.is-ready {
+  background: transparent;
+}
+
+/* Ensure the canvas itself is block-level to avoid spacing issues */
+.hero-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* HEADLINE OPTIMIZATION */
+.headline {
+  color: var(--text-primary);
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  /* Prevent layout shift */
+  min-height: 1.1em;
+  /* Tell the browser to prioritize this layer */
+  content-visibility: auto;
+}
+
+@supports (-webkit-background-clip: text) {
+  .headline {
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-actions { justify-content: center; }
+}
